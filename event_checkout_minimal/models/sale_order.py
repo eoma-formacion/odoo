@@ -21,12 +21,21 @@ class SaleOrder(models.Model):
             record.billing_is_company = record.billing_type == 'company'
 
     def action_confirm(self):
-        """Override to update event registrations with attendee data"""
+        """Override to update event registrations with attendee data and confirm them"""
         res = super().action_confirm()
-        
+
         # Update existing registrations created by standard Odoo with our attendee data
         self._update_event_registrations_with_attendee_data()
-        
+
+        # Confirm event registrations (draft → open)
+        for order in self:
+            registrations = self.env['event.registration'].search([
+                ('sale_order_id', '=', order.id),
+                ('state', '=', 'draft'),
+            ])
+            if registrations:
+                registrations.action_confirm()
+
         return res
 
     def _update_event_registrations_with_attendee_data(self):
