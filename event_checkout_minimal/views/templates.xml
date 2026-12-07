@@ -87,7 +87,11 @@
                         </div>
 
                         <!-- Deposit Banner -->
-                        <div class="deposit-banner">
+                        <div class="deposit-banner" t-if="event.require_full_payment">
+                            <span class="deposit-banner-icon">ℹ️</span>
+                            <span class="deposit-banner-text">Pago completo al inscribirse</span>
+                        </div>
+                        <div class="deposit-banner" t-else="">
                             <span class="deposit-banner-icon">ℹ️</span>
                             <span class="deposit-banner-text">
                                 Reserva con solo el 20% (<span class="js_deposit_amount_header">0,00 €</span>)
@@ -250,7 +254,7 @@
                             </div>
 
                             <!-- Deposit Information Box -->
-                            <div class="deposit-info-box">
+                            <div class="deposit-info-box" t-if="not event.require_full_payment">
                                 <h4>¡Reserva tu plaza!</h4>
                                 <p class="deposit-message">
                                     Puedes reservar con solo el <strong>20%</strong>
@@ -342,7 +346,11 @@
                             </div>
 
                             <!-- Deposit Banner -->
-                            <div class="deposit-banner">
+                            <div class="deposit-banner" t-if="event.require_full_payment">
+                                <span class="deposit-banner-icon">ℹ️</span>
+                                <span class="deposit-banner-text">Pago completo al inscribirse</span>
+                            </div>
+                            <div class="deposit-banner" t-else="">
                                 <span class="deposit-banner-icon">ℹ️</span>
                                 <span class="deposit-banner-text">
                                     Reserva con solo el 20% (<span class="js_deposit_amount_header">0,00 €</span>)
@@ -505,7 +513,7 @@
                                 </div>
 
                                 <!-- Deposit Information Box -->
-                                <div class="deposit-info-box">
+                                <div class="deposit-info-box" t-if="not event.require_full_payment">
                                     <h4>¡Reserva tu plaza!</h4>
                                     <p class="deposit-message">
                                         Puedes reservar con solo el <strong>20%</strong>

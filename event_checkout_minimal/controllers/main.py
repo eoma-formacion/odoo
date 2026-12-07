@@ -398,6 +398,8 @@ class EventMinimalController(WebsiteEventController):
             }
             request.env["sale.order.line"].sudo().create(line_vals)
 
+        order._apply_event_prepayment()
+
         return order
 
     @http.route("/event/checkout/validate", type="json", auth="public", website=True)

@@ -20,6 +20,9 @@ class EventPrepaymentController(http.Controller):
         if not sale_order.exists():
             return request.redirect("/shop")  # Redirigir si la orden no existe
 
+        # Pago completo si todos los eventos del carrito lo requieren
+        sale_order._apply_event_prepayment()
+
         # Lógica personalizada para la orden
         action = sale_order.action_preview_sale_order()
         return request.redirect(
