@@ -1,6 +1,6 @@
 {
     "name": "Event Minimal Checkout",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.1.0",
     "category": "Website/Events",
     "summary": "Minimalist Stripe-style checkout for event registration",
     "description": """
@@ -50,6 +50,7 @@ Usage:
         "web.assets_frontend": [
             "event_checkout_minimal/static/src/css/checkout.css",
             "event_checkout_minimal/static/src/js/minimal_checkout.js",
+            "event_checkout_minimal/static/src/js/portal_full_payment.js",
         ],
     },
     "installable": True,

@@ -20,6 +20,31 @@ class SaleOrder(models.Model):
         for record in self:
             record.billing_is_company = record.billing_type == 'company'
 
+    def _is_event_full_payment_required(self):
+        """Whether every event sold in this order must be paid in full.
+
+        Orders mixing events with and without the setting keep the regular down payment.
+        """
+        self.ensure_one()
+        events = self.order_line.event_id
+        return bool(events) and all(events.mapped('require_full_payment'))
+
+    def _apply_event_prepayment(self):
+        """Set the prepayment of website quotations according to their events.
+
+        Quotations made by the sales team (without website) are never changed.
+        """
+        for order in self:
+            if not order.website_id or order.state not in ('draft', 'sent'):
+                continue
+            if order._is_event_full_payment_required():
+                # A payment is needed for the percentage to be taken into account
+                order.require_payment = True
+                order.prepayment_percent = 1.0
+            elif order.prepayment_percent == 1.0:
+                # The cart changed after having been set to full payment
+                order.prepayment_percent = order.company_id.prepayment_percent
+
     def action_confirm(self):
         """Override to update event registrations with attendee data and confirm them"""
         res = super().action_confirm()

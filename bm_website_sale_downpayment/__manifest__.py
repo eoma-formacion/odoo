@@ -1,6 +1,6 @@
 {
     "name": "Anticipo en Website Sale",  # str - required
-    "version": "0.0.1",  # str
+    "version": "0.0.2",  # str
     "category": "Technical",  # str - default: Uncategorized
     "summary": "Anticipo en Website Sale",  # str
     "description": """
@@ -10,7 +10,7 @@
     "company": "Bitmotto",  # str
     "maintainer": "Bitmotto",  # str
     "website": "https://www.bitmotto.com",
-    "depends": ["base", "website_sale"],  # list(str)
+    "depends": ["base", "website_sale", "event_checkout_minimal"],  # list(str)
     "data": [
         "views/cart_templates.xml",
     ],  # list(str)
